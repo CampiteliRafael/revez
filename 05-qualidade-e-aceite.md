@@ -73,3 +73,54 @@
 6. O fluxo web essencial e os casos de uso críticos têm testes automatizados.
 7. A API rejeita requisições não autenticadas e aplica os limites de acesso de Solicitantes e Operadores, inclusive em filas, detalhes, comentários e atualizações.
 8. A fundação de observabilidade permite correlacionar erros da API com métricas e logs sem expor segredos ou conteúdo sensível.
+
+## Processo de validação e evidências
+
+A definição de pronto acima é obrigatória e deve ser aplicada proporcionalmente ao risco e ao tipo de alteração. Código escrito, tela renderizada ou teste isolado aprovado não comprovam, por si só, que uma funcionalidade está concluída.
+
+### Matriz mínima de validação
+
+| Tipo de alteração | Verificações esperadas |
+|---|---|
+| Regra de domínio ou caso de uso | Testes unitários dos cenários válidos, inválidos e limites; integração com persistência quando aplicável |
+| Endpoint/API | Validação de entrada, autenticação, autorização, respostas e erros; testes de integração e contrato/OpenAPI |
+| Web | Testes de componentes/interações, estados de carregamento/erro/vazio e E2E para fluxos críticos afetados |
+| Mobile | Testes de componentes e navegação; validação em emulador/dispositivo quando o ambiente estiver disponível |
+| Banco/migration | Aplicação em banco de teste, integridade, compatibilidade com dados existentes e estratégia de reversão quando aplicável |
+| Fila/worker | Testes de sucesso, falha, timeout, retentativa, idempotência e recuperação |
+| IA/prompts/modelo | Validação de schema, conjunto de referência versionado, regressão, tratamento de indisponibilidade e revisão humana |
+| Configuração/infraestrutura | Inicialização reproduzível, health checks, configuração segura e documentação atualizada |
+| Alteração transversal | Lint, formatação, tipos, testes dos componentes afetados e build dos projetos relevantes |
+
+A matriz indica verificações esperadas, não afirma que todas já estão configuradas ou executáveis no repositório. Confirmar os scripts e ferramentas realmente disponíveis antes de reportar resultados.
+
+### Registro obrigatório do resultado
+
+Ao reportar uma etapa, registrar:
+
+- comandos executados e respectivos resultados;
+- testes que passaram e falharam;
+- verificações não executadas e o motivo;
+- limitações de ambiente ou dependências externas;
+- riscos ou regressões ainda não resolvidos;
+- evidência de atendimento aos critérios de aceite.
+
+Distinguir claramente **não executado**, **falhou**, **bloqueado** e **aprovado**. Não converter ausência de falha observada em aprovação.
+
+### Revisão de segurança e contratos
+
+Em mudanças relevantes, revisar:
+
+- autenticação e autorização aplicadas no servidor, inclusive acesso direto a recursos;
+- validação e normalização de dados na fronteira da aplicação;
+- exposição de segredos, tokens, dados pessoais e conteúdo enviado ao provedor de IA;
+- consistência dos contratos compartilhados e da especificação OpenAPI;
+- efeitos duplicados em operações repetíveis e jobs;
+- comportamento degradado quando banco, Redis, worker ou provedor de IA estiver indisponível.
+
+### Aceite e documentação
+
+Uma história só pode ser marcada como concluída quando os critérios de aceite forem demonstrados por testes, inspeção ou validação manual documentada. Se alguma validação não for possível, a história deve indicar explicitamente a pendência e não declarar cobertura inexistente.
+
+Atualizar a documentação correspondente quando a implementação alterar comportamento, contrato, arquitetura, operação ou decisão técnica. Não duplicar a especificação: manter cada informação em seu documento de referência e criar links entre eles.
+
