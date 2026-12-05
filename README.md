@@ -59,3 +59,26 @@ O GitHub Actions executa `pnpm check` em pull requests, pushes para `main` e exe
 ## Próximas definições de produto
 
 O público principal, os papéis iniciais (Solicitante e Operador), as regras da solicitação, o acesso via Keycloak, a função inicial de IA e o ciclo completo em Web e Mobile estão definidos. Ainda faltam protocolo/claims de SSO e limite técnico da empresa, além de delimitar operação interna versus atendimento a clientes, decidir provedor de IA, retenção e tratamento de conteúdo proibido, e estabelecer critérios de avaliação das sugestões. A métrica inicial será a mediana do tempo corrido entre criação e conclusão, com meta definida após a linha de base do piloto.
+
+## Metodologia de desenvolvimento
+
+O Revez é desenvolvido por entregas incrementais, com foco simultâneo em software funcional e compreensão técnica. Cada implementação relevante deve explicar o problema que resolve, como funciona, por que a abordagem foi escolhida, seus trade-offs e como seu resultado será validado.
+
+Fluxo de trabalho:
+
+1. Inspecionar branch, código e documentação antes de alterar.
+2. Identificar o que já existe, o problema real e os impactos da mudança.
+3. Planejar etapas pequenas e preservar regras de negócio aprovadas.
+4. Preferir a stack existente; justificar e aprovar mudanças arquiteturais relevantes.
+5. Implementar e validar com testes e verificações adequados, sem declarar resultados não executados.
+6. Atualizar os documentos afetados e registrar limitações e próximos passos.
+
+Documentos de referência para esse processo:
+
+- [Decisões técnicas](06-decisoes-tecnicas.md): problemas, alternativas, justificativas, trade-offs e consequências das escolhas.
+- [Plano de implementação](07-plano-de-implementacao.md): sequência de execução e aprendizagem integrada às histórias.
+- [Qualidade e aceite](05-qualidade-e-aceite.md): definição de pronto, matriz de validação e registro de evidências.
+- [Arquitetura](03-arquitetura-e-diagramas.md): responsabilidades dos componentes e problemas arquiteturais que justificam sua existência.
+
+A documentação descreve o estado aprovado ou planejado; não comprova implementação. Consulte o código e execute as verificações antes de afirmar que algo está concluído.
+
