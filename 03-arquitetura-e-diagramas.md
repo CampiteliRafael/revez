@@ -144,3 +144,32 @@ O ambiente planejado em Docker Compose inclui Web, API, PostgreSQL, Redis, Keycl
 - Quando enfileirar análise e como reprocessar falhas manualmente.
 - Métricas operacionais e avaliação de qualidade.
 - Se busca semântica com pgvector é necessária para o MVP ou fase seguinte.
+
+## Problemas arquiteturais e justificativas
+
+A arquitetura deve ser entendida a partir das necessidades que atende. As tecnologias listadas são decisões contextualizadas para o Revez, não recomendações universais.
+
+| Necessidade ou problema | Abordagem adotada | Por que faz sentido neste projeto | Custo ou limite a observar |
+|---|---|---|---|
+| Web e Mobile precisam operar sobre os mesmos dados e regras | API REST compartilhada e contrato OpenAPI | Centraliza validação, autorização e persistência, evitando regras divergentes entre clientes | Exige versionamento e compatibilidade de contratos; clientes dependem da disponibilidade da API |
+| Várias aplicações precisam evoluir mantendo tipos e contratos próximos | TypeScript e pnpm workspaces | Permite compartilhar contratos e ferramentas sem misturar responsabilidades das aplicações | Monorepo exige limites claros entre pacotes e scripts de validação por workspace |
+| Regras do domínio precisam evoluir sem acoplamento excessivo à infraestrutura | API em monólito modular | Mantém implantação e operação simples enquanto separa responsabilidades por domínio | Módulos precisam de fronteiras explícitas; não oferece isolamento operacional de microserviços |
+| Dados de solicitações e histórico precisam de integridade e consultas relacionais | PostgreSQL com Prisma | Adequado a relações, transações, constraints e migrations do domínio | Schema e migrations exigem disciplina; consultas complexas podem exigir SQL explícito |
+| Inferência de IA pode demorar ou ficar indisponível | Redis/BullMQ e Worker separado para triagem posterior à criação | Desacopla tarefas demoradas do caminho crítico HTTP e permite retentativas e acompanhamento | Adiciona Redis, worker, monitoramento, idempotência e operação de fila |
+| Usuários precisam de identidade compartilhada e permissões consistentes | Keycloak e autorização na API | Centraliza identidade e mantém a API como autoridade para acesso aos recursos | Claims, grupos, configuração do provedor e limites organizacionais ainda precisam ser definidos |
+| A IA pode produzir saída inválida ou recomendações inadequadas | Schema validado e revisão humana | Evita tratar resposta probabilística como dado confiável ou decisão operacional | Exige avaliação contínua, tratamento de falhas e experiência de revisão |
+| Clientes precisam sincronizar dados remotos sem duplicar lógica de cache | TanStack Query; estado local por padrão e Zustand apenas quando necessário | Separa estado remoto de estado de interface e evita gerenciadores sobrepostos | Cache exige política de invalidação e tratamento de concorrência |
+
+### Critério para evolução arquitetural
+
+Antes de introduzir microserviços, novos bancos, mensageria adicional, bibliotecas de estado, frameworks ou serviços gerenciados:
+
+1. Descrever o problema observável e seu impacto.
+2. Verificar se os componentes e ferramentas atuais conseguem resolvê-lo.
+3. Comparar alternativas e custo operacional total.
+4. Considerar segurança, observabilidade, manutenção e impacto nos clientes.
+5. Registrar ADR quando a decisão for arquitetural ou difícil de reverter.
+6. Solicitar aprovação antes de mudanças relevantes de arquitetura, custo ou comportamento do produto.
+
+A arquitetura deve evoluir por evidência de necessidade, não por adoção antecipada de tecnologias.
+
