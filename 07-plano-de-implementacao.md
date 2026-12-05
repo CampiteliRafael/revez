@@ -116,3 +116,54 @@ Há dependências que podem ser ajustadas conforme a disponibilidade de ambiente
 ## Estimativa
 
 Tamanhos `S/M/L` representam esforço relativo individual, não horas garantidas. O plano contém cerca de 30 histórias e pode levar aproximadamente 10–16 semanas em dedicação parcial, dependendo da disponibilidade semanal, decisões de produto, integração com o provedor de IA e necessidade de ajuste do escopo. Reestimar após M1 e M2 com base na velocidade real.
+
+## Método de execução e aprendizagem
+
+O desenvolvimento deve produzir software funcional e conhecimento que permita mantê-lo. A aprendizagem acontece dentro das histórias e tarefas reais do Revez, sem criar projetos paralelos ou atividades teóricas que não contribuam para a entrega.
+
+### Antes de iniciar uma história
+
+1. Conferir a branch, o estado atual do código e alterações existentes; não sobrescrever trabalho sem análise.
+2. Ler o requisito, fluxo, arquitetura, decisão técnica e critério de aceite relacionados.
+3. Inspecionar a implementação para distinguir o que já existe do que está ausente ou incompleto.
+4. Identificar dependências, contratos afetados, riscos de segurança e possíveis regressões.
+5. Explicitar o problema que a história resolve e o resultado observável esperado.
+6. Dividir histórias grandes em etapas pequenas e demonstráveis.
+7. Antes de introduzir tecnologia, biblioteca ou padrão, verificar se a stack atual já resolve o problema. Mudanças com impacto arquitetural, funcional ou de custo exigem justificativa e aprovação.
+
+### Durante a implementação
+
+Para cada alteração relevante, manter claro:
+
+- **Problema:** o que não funciona, falta ou precisa melhorar?
+- **Solução:** o que será implementado e em quais componentes?
+- **Fluxo:** como os componentes interagem e por onde os dados passam?
+- **Decisão técnica:** por que esta abordagem foi escolhida em vez das alternativas relevantes?
+- **Aprendizagem:** quais conceitos são necessários para compreender, depurar e evoluir a solução?
+
+Priorizar código simples e alinhado à arquitetura existente. Não adicionar abstrações, dependências ou funcionalidades especulativas. Não alterar regras de negócio sem autorização.
+
+### Ao concluir uma história ou etapa
+
+1. Executar testes e verificações adequados ao impacto: unitários, integração, E2E, lint, formatação, tipos e build, conforme disponíveis.
+2. Verificar autorização, validação de entrada, exposição de dados e contratos entre Web, Mobile, API e Worker quando aplicável.
+3. Informar exatamente quais comandos foram executados e seus resultados. Se algo não puder ser executado, registrar a limitação; não declarar aprovação sem evidência.
+4. Atualizar requisitos, arquitetura, ADRs, fluxos ou README quando o comportamento ou a decisão documentada mudar.
+5. Apresentar o que foi implementado, problema resolvido, arquivos afetados, abordagem escolhida, conceitos importantes, validações, pendências e próxima etapa recomendada.
+6. Só considerar a etapa concluída quando seus critérios de aceite tiverem evidência suficiente.
+
+### Registro de aprendizagem por história
+
+A aprendizagem deve ser proporcional à complexidade. Para alterações pequenas, uma explicação curta é suficiente. Para decisões ou componentes relevantes, registrar no resumo da história:
+
+| Campo | Pergunta orientadora |
+|---|---|
+| Problema | Que necessidade concreta motivou a implementação? |
+| Conceitos | Quais conceitos técnicos preciso compreender? |
+| Aplicação | Onde esses conceitos aparecem no código do Revez? |
+| Decisão | Por que a abordagem escolhida é adequada neste contexto? |
+| Limites | Quando essa abordagem pode deixar de ser adequada? |
+| Evidência | Como os testes ou verificações demonstram o comportamento? |
+
+Não criar uma seção ou documento de aprendizagem isolado para cada tarefa. Manter o conhecimento próximo do requisito, decisão ou implementação que lhe dá contexto.
+
