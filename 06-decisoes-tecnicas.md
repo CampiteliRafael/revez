@@ -129,3 +129,47 @@ Registre aqui decisões que afetam implementação. Quando uma decisão mudar, a
 - Consequências:
 - Data:
 ```
+
+## Método para decisões técnicas
+
+As decisões devem explicar o problema que motivou a escolha, e não apenas registrar nomes de tecnologias. A presença de uma biblioteca ou serviço na stack não significa que ela seja necessária em qualquer contexto nem que sua implementação esteja concluída.
+
+Ao avaliar uma tecnologia, registrar:
+
+1. **Problema:** qual dificuldade concreta existe ou é esperada no contexto do Revez?
+2. **Necessidade:** por que resolver esse problema é importante agora? Qual o impacto de não resolvê-lo?
+3. **Alternativas:** quais opções viáveis foram consideradas, incluindo recursos já disponíveis na stack?
+4. **Escolha:** por que a opção escolhida atende melhor ao contexto e às restrições do projeto?
+5. **Trade-offs:** quais custos, limitações, riscos operacionais e complexidades são introduzidos?
+6. **Consequências:** como a escolha afeta arquitetura, segurança, operação, testes e manutenção?
+7. **Validação:** quais evidências ou critérios demonstrarão que a decisão resolveu o problema?
+
+Não é necessário criar um ADR para cada detalhe de implementação. Use ADRs para escolhas com impacto arquitetural, operacional, de segurança, custo ou manutenção. Decisões locais e reversíveis podem ser registradas junto à história correspondente.
+
+### Exemplo de raciocínio — processamento assíncrono
+
+No Revez, a geração de sugestões por IA pode demorar ou falhar por indisponibilidade do modelo. Executar todo esse trabalho dentro da requisição de criação aumentaria o tempo de resposta e acoplaria a operação transacional à disponibilidade do provedor. A fila Redis/BullMQ e o worker separado foram escolhidos para desacoplar o processamento, permitir retentativas controladas e observar o estado dos jobs.
+
+Essa escolha também introduz operação adicional: Redis, worker, monitoramento, política de retentativas, idempotência e tratamento de jobs que falham definitivamente. PostgreSQL continua sendo a fonte da verdade dos dados de domínio; Redis não substitui persistência transacional. A decisão deve ser reavaliada se o volume, a latência ou a complexidade operacional mudarem.
+
+### Modelo de ADR
+
+Use o modelo abaixo para novas decisões relevantes. Preencha apenas as seções aplicáveis, mas não omita problema, justificativa e consequências.
+
+```text
+## ADR-NNN — Título
+- Estado: Proposta | Confirmada | Substituída
+- Data:
+- Contexto e problema:
+- Impacto de não resolver:
+- Decisão:
+- Alternativas consideradas:
+- Justificativa da escolha:
+- Trade-offs, custos e limitações:
+- Consequências para arquitetura, segurança e operação:
+- Como validar a decisão:
+- Referências:
+```
+
+Quando uma decisão for substituída, preserve o registro anterior, marque seu estado como **Substituída** e indique o ADR que a substitui. Atualize os documentos dependentes e não altere decisões de produto ou regras de negócio sem aprovação explícita.
+
