@@ -1,5 +1,8 @@
 # Arquitetura e diagramas do Revez
 
+> **Especificações detalhadas:** [contratos da API](contratos-api.md), [segurança e autorização](seguranca-e-autorizacao.md), [IA e processamento assíncrono](ia-e-processamento-assincrono.md), [catálogo de eventos](catalogo-de-eventos.md), [dicionário de dados](dicionario-de-dados.md) e [decisões técnicas](decisoes-tecnicas.md).
+
+
 **Status:** direção técnica aprovada; detalhes de domínio pendentes.
 
 ## Princípios

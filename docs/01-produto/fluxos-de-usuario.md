@@ -1,5 +1,8 @@
 # Fluxos de usuário
 
+> **Referências canônicas:** [regras de negócio](regras-de-negocio.md), [máquina de estados](maquina-de-estados.md) e [especificação funcional de telas](especificacao-de-telas.md). Este documento descreve jornadas; não redefine permissões nem transições.
+
+
 **Status:** jornadas propostas; SSO e permissões iniciais definidos em `02-requisitos.md`.
 
 ## Fluxo principal de solicitação

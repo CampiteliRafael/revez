@@ -1,5 +1,8 @@
 # Guia de documentação do Revez
 
+> O índice oficial e a ordem de leitura ficam em [docs/README.md](../README.md). O [glossário](../00-contexto/glossario.md) padroniza termos; a [matriz de rastreabilidade](../03-entrega/matriz-rastreabilidade.md) conecta requisitos, backlog, código e testes.
+
+
 ## 1. Objetivo
 
 Manter uma documentação útil para produto, desenvolvimento, validação e continuidade do Revez. A documentação deve explicar o sistema esperado, justificar decisões, orientar a implementação e refletir o estado real do código.

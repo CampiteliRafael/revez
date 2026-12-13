@@ -1,5 +1,8 @@
 # Modelo de dados do Revez
 
+> Para a descrição campo a campo, consultar o [dicionário de dados](dicionario-de-dados.md). Este documento resume entidades e lacunas de domínio; o schema Prisma continua sendo a referência do estado implementado.
+
+
 **Fonte do estado implementado:** `apps/api/prisma/schema.prisma` na branch `main`, commit `669d1c038898939298dadaa6f58325c9ff3d818f`.  
 **Escopo:** inventário do schema atual e lacunas em relação ao produto; não substitui Prisma nem migrations.
 

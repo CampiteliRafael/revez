@@ -1,5 +1,8 @@
 # Requisitos do sistema Revez
 
+> **Documentos de referência:** regras detalhadas e matriz de permissões em [regras de negócio](regras-de-negocio.md); transições de estado em [máquina de estados](maquina-de-estados.md); jornadas em [fluxos de usuário](fluxos-de-usuario.md). Este documento mantém requisitos e critérios de aceite em nível de produto.
+
+
 **Status:** requisitos propostos para orientar o MVP; regras de negócio parcialmente definidas.
 
 ## Convenções
