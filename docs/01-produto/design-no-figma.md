@@ -48,4 +48,4 @@ O arquivo contém frames editáveis, com componentes de interface reutilizáveis
 
 ## Próximo uso na implementação
 
-Fechar primeiro as decisões P-01 a P-04 do [plano de implementação](07-plano-de-implementacao.md). Depois, implementar a fila, criação e detalhe como uma fatia vertical web; validar com dados reais de desenvolvimento e atualizar o design se as regras aprovadas alterarem campos ou ações. O mobile vem após estabilizar o contrato e o fluxo principal da API.
+Fechar primeiro as decisões P-01 a P-04 do [plano de implementação](../03-entrega/plano-e-backlog.md). Depois, implementar a fila, criação e detalhe como uma fatia vertical web; validar com dados reais de desenvolvimento e atualizar o design se as regras aprovadas alterarem campos ou ações. O mobile vem após estabilizar o contrato e o fluxo principal da API.

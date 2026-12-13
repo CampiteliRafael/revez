@@ -36,6 +36,7 @@ Quando houver divergência, não assuma que o documento mais recente ou o códig
 
 ### Entrega e implementação
 - [Plano e backlog](03-entrega/plano-e-backlog.md) — épicos, histórias, dependências e sequência.
+- [Decomposição do backlog](03-entrega/decomposicao-do-backlog.md) — tarefas menores por fase e portões de avanço.
 - [Status real da implementação](03-entrega/status-implementacao.md) — o que foi verificado no código, o que falta e divergências.
 - [Guia de implementação](03-entrega/guia-de-implementacao.md) — como decompor, executar, explicar e concluir cada entrega.
 
@@ -55,7 +56,7 @@ Antes de iniciar qualquer trabalho, leia nesta ordem:
 2. [Status real da implementação](03-entrega/status-implementacao.md), para não repetir o que já existe.
 3. [Requisito relacionado](01-produto/requisitos.md) e [fluxo correspondente](01-produto/fluxos-de-usuario.md).
 4. [Arquitetura](02-arquitetura/arquitetura-e-diagramas.md), [modelo de dados](02-arquitetura/modelo-de-dados.md) e [decisões técnicas](02-arquitetura/decisoes-tecnicas.md), quando aplicáveis.
-5. [Plano e backlog](03-entrega/plano-e-backlog.md) e [guia de implementação](03-entrega/guia-de-implementacao.md).
+5. [Plano e backlog](03-entrega/plano-e-backlog.md), [decomposição](03-entrega/decomposicao-do-backlog.md) e [guia de implementação](03-entrega/guia-de-implementacao.md).
 6. [Qualidade e aceite](04-qualidade/qualidade-e-aceite.md).
 7. [Ambiente local](05-operacao/ambiente-local.md), se a tarefa exigir execução.
 
