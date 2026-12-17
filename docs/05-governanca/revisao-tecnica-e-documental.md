@@ -67,6 +67,14 @@ Os principais riscos são:
 
 **Correção necessária:** verificar estado do tenant em toda requisição protegida, incluindo estratégias de cache com invalidação que preservem o bloqueio imediato.
 
+### HIGH-07 — Migração da identidade local do usuário
+
+**Evidência:** atualmente User.id é preenchido diretamente com o sub do Keycloak. A arquitetura aprovada separa User.id (identificador interno) de User.keycloakSub (identidade externa única).
+
+**Impacto:** a migração precisa criar identificadores internos e atualizar referências de Request.createdById, Request.assigneeId, Comment.authorId e RequestEvent.actorId sem perder vínculos.
+
+**Correção necessária:** planejar backfill de keycloakSub, geração de novos User.id e atualização das FKs em uma migração transacional/testada com backup. Não executar como alteração simples de coluna.
+
 ### MED-07 — Inconsistências no modelo e na unicidade de equipe
 
 **Evidência:** Team.name é globalmente único no schema atual. Com tenant, ainda não foi decidido se o nome deve ser único globalmente ou somente dentro de cada empresa.
