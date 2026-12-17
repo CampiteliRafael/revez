@@ -141,7 +141,7 @@ O ambiente planejado em Docker Compose inclui Web, API, PostgreSQL, Redis, Keycl
 ## Decisões arquiteturais ainda abertas
 
 - Protocolo SSO, claims de token, nome do grupo de Operadores e configuração do provedor corporativo no Keycloak.
-- Limite técnico da empresa e autorização para ações ainda não definidas, como edição por Solicitantes e exclusão.
+- Edição de solicitações por Solicitantes e política de exclusão/retention de solicitações e comentários.
 - Modelo Ollama, requisitos de recursos/licença e tratamento quando conteúdo proibido for detectado.
 - Eventual provedor hospedado, incluindo retenção, cotas, custo e política de dados.
 - Quando enfileirar análise e como reprocessar falhas manualmente.
