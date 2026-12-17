@@ -134,14 +134,14 @@ O Figma já indica fundo neutro, verde escuro e Inter. O CSS atual da Web usa Ar
 8. Sincronizar tokens do Figma e criar componentes base Web/Mobile.
 9. Completar OpenAPI/contratos e validar os fluxos Web, Mobile e Worker.
 
-## 6. Validações executadas nesta revisão
+## 7. Validações executadas nesta revisão
 
 - Inspeção estática de arquivos no GitHub: schema Prisma, migration inicial, middleware de autenticação, integração Keycloak, controller/use case/repositório de solicitações, CSS Web e documentos centrais.
 - Comparação de branch: `docs/structured-documentation` estava 3 commits à frente de `main` e 0 atrás no início desta revisão.
 - Não foram executados testes, lint, typecheck, build, Prisma validate, migrações ou execução de serviços.
 - A verificação dinâmica de banco, Keycloak, Worker, Mobile, acessibilidade e renderização visual permanece pendente.
 
-## 7. Arquivos técnicos de referência
+## 8. Arquivos técnicos de referência
 
 - `apps/api/prisma/schema.prisma`
 - `apps/api/prisma/migrations/20261111224300_init/migration.sql`
