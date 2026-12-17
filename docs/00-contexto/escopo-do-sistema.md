@@ -119,7 +119,6 @@ Não usar vários gerenciadores globais em paralelo. Estado local fica nos compo
 - RAG e uso de solicitações históricas como contexto até haver controles e avaliação;
 - automações e relatórios avançados;
 - funcionamento offline completo, push e anexos;
-- deploy de alta disponibilidade, Kubernetes e microserviços;
 - treino/fine-tuning de modelos e infraestrutura própria de serving;
 - plataforma de dados separada ou uso de Kafka/Spark.
 - alertas operacionais e monitoramento do frontend em produção, até haver ambiente implantado e limites de serviço definidos.
