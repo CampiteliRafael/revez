@@ -1,8 +1,8 @@
 # Status real da implementação
 
-**Branch inspecionada:** `main`  
-**Commit inspecionado:** `669d1c038898939298dadaa6f58325c9ff3d818f`  
-**Data da inspeção:** 13/12/2026  
+**Branch de documentação:** `docs/structured-documentation`  
+**Commit de código-base inspecionado:** `669d1c038898939298dadaa6f58325c9ff3d818f` (código da branch permanece igual ao snapshot de `main`)  
+**Data da revisão documental/técnica:** 17/12/2026  
 **Natureza deste documento:** inventário baseado na árvore e nos arquivos do repositório; não representa execução de testes nesta inspeção.
 
 > Este documento registra somente o que foi encontrado no código. Estrutura de pastas, dependências instaladas e requisitos documentados não comprovam uma funcionalidade operacional.
@@ -40,7 +40,7 @@ O ciclo completo do produto ainda não está implementado. Mobile e Worker perma
 | Criação de solicitação | Implementada em primeira versão | `POST /requests`, validação compartilhada, use case e repositório Prisma |
 | Evento inicial de criação | Implementado | Repositório grava `REQUEST_CREATED` na mesma transação |
 | Listagem paginada | Implementada em primeira versão | `GET /requests`, schema de query, paginação e ordenação por criação |
-| Autorização/escopo da listagem | Parcial e divergente da especificação atual | Solicitante é filtrado por `createdById`; Operador não recebe filtro de empresa |
+| Autorização/escopo da listagem | Parcial e divergente da regra aprovada | Solicitante é filtrado por `createdById`; Operador não recebe filtro de empresa/tenant |
 | Consulta de detalhe | Não encontrada | Sem rota/handler de detalhe na árvore inspecionada |
 | Atualização e transições de estado | Não encontrada | Sem rota/use case correspondente |
 | Comentários | Não encontrada na API | Modelo existe no Prisma, mas não há endpoints/módulo |
@@ -93,7 +93,7 @@ O schema Prisma contém as entidades:
 
 O modelo `Request` possui título, descrição, categoria, prioridade, prazo, estado, criador, responsável opcional e equipe opcional. O histórico `RequestEvent` permite armazenar ação, payload JSON, solicitação, ator opcional e data.
 
-Foram identificadas três migrations: inicial, atribuição opcional e armazenamento do prazo como data. Não foi identificado modelo de sugestão de IA, empresa/tenant ou política de retenção no schema atual.
+Foram identificadas três migrations: inicial, atribuição opcional e armazenamento do prazo como data. Não foi identificado modelo de sugestão de IA nem entidade Tenant/tenantId no schema atual. A multi-tenancy foi aprovada como arquitetura-alvo, mas ainda não foi implementada.
 
 A existência de modelos de comentário e equipe não significa que os respectivos casos de uso estejam implementados.
 
@@ -111,13 +111,11 @@ Os testes do repositório usam mocks do Prisma; os testes HTTP também mockam in
 
 ## 5. Divergências e riscos que precisam ser resolvidos
 
-### D-01 — Visibilidade das solicitações
+### D-01 — Multi-tenancy aprovada, implementação pendente
 
-A documentação de produto atual descreve que ambos os papéis consultam solicitações da empresa. A implementação atual restringe o Solicitante às solicitações criadas por ele e permite que Operadores consultem a listagem sem filtro de empresa.
+A decisão de arquitetura está aprovada e registrada na [ADR-015](../02-arquitetura/decisoes-tecnicas.md#adr-015--multi-tenancy-compartilhado). O código atual ainda não possui Tenant, tenantId, resolução do tenant pelo sub, filtros de repositório ou constraints compostas.
 
-Além disso, o schema não possui entidade/identificador de empresa ou tenant. Portanto, a regra “da empresa” ainda não está tecnicamente representada.
-
-**Ação necessária:** confirmar a regra final antes de alterar autorização ou banco. Não implementar uma suposição.
+A regra de leitura também está aprovada: Solicitantes e Operadores visualizam todas as solicitações da própria empresa. O caso de uso atual restringe Solicitantes por createdById e não limita Operadores por tenant. Corrigir essa divergência é trabalho de implementação, não nova decisão de produto.
 
 ### D-02 — Fluxo inicial da solicitação
 
@@ -137,16 +135,17 @@ A documentação descreve funcionalidades futuras e regras mais amplas do que as
 
 ## 6. Próximas entregas recomendadas
 
-A sequência precisa respeitar primeiro as decisões pendentes:
+1. Planejar e validar migração multi-tenant: Tenant, tenantId, preenchimento dos dados existentes, FKs compostas e divergências de schema/migration.
+2. Implementar provisionamento administrativo e vínculo sub → User → Tenant.
+3. Implementar contexto organizacional no middleware e filtros obrigatórios em todos os repositórios; corrigir listagem conforme ADR-013.
+4. Validar realm/client/audience/group mapper do Keycloak em ambiente real.
+5. Completar API de detalhes, comentários, atualização, transições e atribuição, com histórico e autorização.
+6. Completar a fila Web usando a API real; depois detalhe e ações.
+7. Completar Mobile após estabilizar contratos e fluxo principal.
+8. Implementar Worker/fila e integração Ollama, com idempotência, falhas e propagação de tenant.
+9. Implementar avaliação de IA, métricas, E2E e operação local integrada.
 
-1. Resolver D-01: visibilidade por papel e limite da empresa/tenant.
-2. Resolver D-03: contrato e configuração verificável do Keycloak.
-3. Consolidar o contrato de domínio e API para a solicitação.
-4. Completar API de detalhes, comentários, atualização, transições e atribuição, com histórico e autorização.
-5. Completar a fila Web usando a API real; depois detalhe e ações.
-6. Completar Mobile após estabilizar contratos e fluxo principal.
-7. Implementar Worker/fila e integração Ollama, com idempotência, falhas e revisão humana.
-8. Implementar avaliação de IA, métricas, E2E e operação local integrada.
+A revisão estática e os achados detalhados estão em [revisão técnica e documental](../05-governanca/revisao-tecnica-e-documental.md).
 
 A decomposição detalhada e os critérios por história permanecem no [plano e backlog](plano-e-backlog.md).
 
