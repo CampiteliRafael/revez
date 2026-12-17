@@ -50,7 +50,7 @@ Exemplo fictício: “Projetor da sala de reunião não liga”, categoria TI, p
 - Solicitantes podem criar solicitações, consultar todas as solicitações da empresa e comentar apenas nas que criaram.
 - Operadores podem consultar, comentar, atribuir e atualizar todas as solicitações da empresa.
 - Ambos os papéis podem consultar solicitações de todas as categorias, inclusive RH.
-- A edição de solicitações por Solicitantes, exclusão e definição do limite técnico da empresa ainda precisam de decisão.
+- A edição de solicitações por Solicitantes e a política de exclusão ainda precisam de decisão. O limite organizacional foi aprovado como multi-tenancy compartilhado na ADR-015.
 - A revisão humana das sugestões de resumo e categoria estará disponível na Web e no Mobile.
 - Métrica inicial: mediana de horas corridas entre a criação e a primeira transição da solicitação para **Concluída**. Registrar a linha de base no piloto e definir uma meta depois de observá-la.
 
@@ -61,7 +61,7 @@ Exemplo fictício: “Projetor da sala de reunião não liga”, categoria TI, p
 | ID | Requisito | Critério de aceite | Estado |
 |---|---|---|---|
 | API-01 | Criar solicitação | Valida entrada, persiste registro e devolve identificador e datas | Proposto |
-| API-02 | Consultar fila | Retorna resultados paginados de solicitações da empresa do usuário autenticado | Visibilidade por papel definida; limite técnico da empresa pendente |
+| API-02 | Consultar fila | Retorna resultados paginados de solicitações da empresa do usuário autenticado | Visibilidade por papel e multi-tenancy aprovados; isolamento técnico ainda não implementado |
 | API-03 | Consultar detalhes | Retorna campos, comentários e histórico acessíveis | Proposto |
 | API-04 | Atualizar solicitação | Valida transição e permissão; persiste alteração e evento | Operadores podem atualizar solicitações da empresa; transições definidas |
 | API-05 | Registrar comentário | Valida conteúdo/acesso e associa autor e data | Solicitantes comentam as próprias solicitações; Operadores comentam todas as da empresa |
@@ -127,7 +127,7 @@ Exemplo fictício: “Projetor da sala de reunião não liga”, categoria TI, p
 
 ## Regras de produto a definir
 
-- Delimitação entre operação interna e atendimento a clientes; limite técnico da empresa.
+- Delimitação entre operação interna e atendimento a clientes.
 - Edição de solicitações por Solicitantes, exclusão, arquivamento e retenção do histórico.
 - Protocolo SSO, claims de token, nome do grupo de Operadores e configuração do provedor corporativo no Keycloak.
 - Como bloquear ou tratar solicitações com conteúdo proibido e qual política de retenção o provedor terá.
