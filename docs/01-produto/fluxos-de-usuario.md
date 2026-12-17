@@ -65,7 +65,7 @@ Em nenhuma etapa a IA altera campos ou envia perguntas/comentários automaticame
 ## Navegação e decisões pendentes
 
 - Definir o protocolo SSO, as claims do token e o nome do grupo de Operadores no Keycloak.
-- Delimitar tecnicamente a empresa dos dados e decidir edição por Solicitantes e exclusão.
+- Implementar o isolamento multi-tenant aprovado na ADR-015; decidir edição por Solicitantes e exclusão.
 - Decidir se análise ocorre automaticamente ou por ação da pessoa.
 - Definir se usuário pode pedir nova análise e como limitar repetições/custos.
 - Definir ações que exigem confirmação e se alterações podem ser desfeitas.
