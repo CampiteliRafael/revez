@@ -103,8 +103,8 @@ As FKs compostas devem assegurar que as relações entre Request, User, Team, Co
 
 | Entidade candidata | Motivo | Dependência |
 |---|---|---|
-| Organization/Company | Isolamento organizacional se o produto for multiempresa | Decisão D-01 |
-| Membership | Associação de usuários a organizações/equipes | Decisão D-01 e modelo de autorização |
+| Tenant | Empresa e fronteira de isolamento dos dados | Aprovado na ADR-015; implementação pendente |
+| Membership de equipe | Associação opcional de usuários a equipes, se exigida pelas regras de atribuição | Regra ainda pendente; não representa associação de tenant |
 | AiSuggestion | Persistir análise, versão, estado e revisão humana | Contrato de IA aprovado |
 | AiJob/Outbox | Recuperação da publicação e rastreabilidade, se necessário | Decisão sobre consistência de publicação |
 | RequestEmbedding | Busca semântica | Fora do MVP; avaliar caso de uso e pgvector |
