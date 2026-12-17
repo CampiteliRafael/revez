@@ -15,8 +15,8 @@
 | Triagem assistida | Análise assíncrona posterior à criação para sugerir resumo, categoria, prioridade e equipe |
 | Job | Unidade de trabalho assíncrono gerenciada por BullMQ |
 | Worker | Processo separado que consome jobs e executa trabalho demorado |
-| Organização/empresa | Limite organizacional mencionado nos requisitos; representação técnica ainda pendente (D-01) |
-| Tenant | Isolamento lógico de dados entre organizações, caso o produto seja multiempresa |
+| Organização/empresa | Cliente/empresa que utiliza o Revez; representada tecnicamente por um Tenant |
+| Tenant | Registro que representa uma empresa no modelo multi-tenant compartilhado; possui id imutável, slug exclusivo e estado ACTIVE/SUSPENDED |
 | Evento de domínio | Registro persistente de algo relevante que ocorreu no negócio |
 | Evento de infraestrutura | Sinal técnico de execução/observabilidade, não equivalente ao histórico de domínio |
 | Idempotência | Propriedade que impede uma repetição de produzir efeitos duplicados |
