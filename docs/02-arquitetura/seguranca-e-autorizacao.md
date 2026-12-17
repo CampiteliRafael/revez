@@ -1,6 +1,6 @@
 # Segurança, identidade e autorização
 
-**Estado:** direção de autenticação aprovada; configuração completa e modelo organizacional ainda pendentes.  
+**Estado:** autenticação Keycloak aprovada; multi-tenancy compartilhado aprovado e ainda não implementado.  
 **Princípio:** autenticação confirma identidade; autorização decide o que essa identidade pode fazer. São controles diferentes.
 
 ## 1. Fronteiras de confiança
@@ -63,19 +63,34 @@ A API recebe access token Bearer. Não assumir que a API mantém sessão de usu�
 - Respostas não devem revelar se um recurso inacessível existe, conforme política de erro a definir.
 - Testar acesso horizontal (outro usuário/empresa), vertical (papel inadequado) e acesso direto por ID.
 
-## 6. D-01 — isolamento organizacional
+## 6. D-01 — isolamento organizacional aprovado
 
-Os requisitos falam em solicitações da empresa, mas o schema atual não possui entidade de empresa/tenant. Não existe isolamento organizacional confiável apenas com o grupo global de Operadores.
+A decisão canônica é a [ADR-015 — Multi-tenancy compartilhado](decisoes-tecnicas.md#adr-015--multi-tenancy-compartilhado).
 
-Antes de construir autorização multiempresa, decidir:
-1. uma instalação representa uma organização ou várias;
-2. fonte confiável da associação usuário-organização;
-3. associação equipe-organização;
-4. se usuários podem participar de várias organizações;
-5. como o contexto organizacional é selecionado/validado;
-6. índices e constraints necessários para impedir referências cruzadas.
+- Uma instalação e um banco PostgreSQL atendem várias empresas.
+- Tenant possui id imutável, slug exclusivo e estado ACTIVE ou SUSPENDED.
+- User, Team, Request, Comment e RequestEvent recebem tenantId obrigatório.
+- Cada conta pertence a um único tenant. O e-mail permanece globalmente único.
+- O sub do Keycloak identifica a conta Revez; o backend resolve o usuário e recupera seu tenantId.
+- O cliente nunca informa o tenant como autoridade. Qualquer tenantId recebido do cliente deve ser ignorado ou rejeitado conforme o contrato.
+- Em toda requisição protegida, validar o JWT, resolver a conta e verificar o estado do tenant. Tenant suspenso bloqueia acesso mesmo com token ainda válido.
+- O grupo operatorsGroup permanece no Keycloak. A API combina o papel com o tenant resolvido no banco.
+- Toda consulta e mutação deve filtrar pelo tenant. Chaves estrangeiras compostas devem impedir referências cruzadas.
+- RLS não será usada inicialmente.
+- Provisionamento de tenant e primeiro usuário será administrativo; não haverá cadastro público de organização no MVP.
+- Jobs BullMQ devem transportar tenantId e validar os registros antes de processar.
+- Suspensão preserva dados; reativação é administrativa; exclusão definitiva não faz parte do fluxo administrativo do MVP.
 
-Não adicionar coluna tenantId sem definir essas regras. Até a decisão, registrar a divergência e limitar qualquer mudança ao comportamento já aprovado.
+### Controles obrigatórios na implementação
+
+1. Resolver o tenant depois de validar a identidade, nunca por parâmetro livre do cliente.
+2. Construir um contexto autenticado tipado contendo userId, tenantId e grupos/papéis.
+3. Tornar impossível chamar repositórios multi-tenant sem fornecer o contexto organizacional.
+4. Aplicar o mesmo filtro de tenant à consulta de dados e à contagem/paginação.
+5. Validar tenant em relações de criador, responsável, equipe, comentário e evento.
+6. Revalidar estado do tenant em toda requisição protegida; se houver cache, definir invalidação que preserve bloqueio imediato.
+7. Aplicar isolamento também a jobs, tarefas agendadas e rotinas administrativas.
+8. Testar tentativa de acesso cruzado por listagem, ID conhecido, mutação, comentários, atribuição e reprocessamento de job.
 
 ## 7. Proteção de dados e IA
 
