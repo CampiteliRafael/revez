@@ -8,7 +8,7 @@
 
 | Portão | Condição para avançar |
 |---|---|
-| G0 — Produto | Regras de visibilidade, limite organizacional e SSO esclarecidas; campos/transições confirmados |
+| G0 — Produto | Regras de visibilidade e multi-tenancy aprovadas; campos/transições e configuração real do SSO ainda precisam de validação |
 | G1 — Fundação | Workspace, scripts, CI e ambiente local reproduzíveis |
 | G2 — API central | Criar/listar/detalhar/comentar/atualizar/atribuir com autorização e testes |
 | G3 — Web | Fluxo principal Web integrado à API real |
@@ -23,10 +23,10 @@ Não avançar por calendário. Avançar quando o portão anterior tiver evidênc
 | Tarefa | Descrição | Dependência | Estado |
 |---|---|---|---|
 | P-01.1 | Confirmar se o produto atende operação interna, atendimento externo ou ambos | Nenhuma | Pendente |
-| P-01.2 | Definir o limite organizacional representado pelo termo “empresa” | P-01.1 | Pendente |
-| P-01.3 | Definir se usuários podem pertencer a uma ou mais empresas/equipes | P-01.2 | Pendente |
-| P-01.4 | Aprovar matriz de leitura e ações por papel | P-01.2 | Pendente; existe divergência D-01 |
-| P-01.5 | Definir claims, audience, issuer, grupo e provisionamento Keycloak | Ambiente Keycloak | Pendente |
+| P-01.2 | Definir o limite organizacional representado pelo termo “empresa” | P-01.1 | Aprovado: multi-tenancy compartilhado (ADR-015) |
+| P-01.3 | Definir se usuários podem pertencer a uma ou mais empresas/equipes | P-01.2 | Aprovado: uma empresa por conta; contas separadas por empresa |
+| P-01.4 | Aprovar matriz de leitura e ações por papel | P-01.2 | Leitura por empresa aprovada no ADR-013; demais ações específicas continuam pendentes |
+| P-01.5 | Definir claims, audience, issuer, grupo e provisionamento Keycloak | Ambiente Keycloak | Parcial: Keycloak/grupo preservados; validar configuração real e provisionador administrativo |
 | P-01.6 | Definir edição, exclusão, arquivamento e retenção de solicitações | P-01.4 | Pendente |
 | P-01.7 | Consolidar categorias, prioridades, prazo e transições | Regras já registradas | Revisar e confirmar |
 | P-01.8 | Confirmar escopo de IA, dados permitidos e política de retenção | P-01.1 | Parcial; modelo e qualidade pendentes |
