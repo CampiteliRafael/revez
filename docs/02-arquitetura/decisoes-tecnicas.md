@@ -109,8 +109,8 @@ Registre aqui decisões que afetam implementação. Quando uma decisão mudar, a
 ## Decisões de produto pendentes
 
 - Delimitação entre operação interna e atendimento a clientes.
-- Limite técnico da empresa, edição de solicitações por Solicitantes e exclusão.
-- Protocolo SSO, claims de token, nome do grupo de Operadores e configuração do provedor corporativo no Keycloak.
+- Edição de solicitações por Solicitantes e política de exclusão de solicitações.
+- Protocolo SSO, claims de token e configuração do provedor corporativo no Keycloak (o grupo operatorsGroup permanece como mecanismo de papel).
 - Modelo Ollama, requisitos de recursos/licença e tratamento de solicitações com conteúdo proibido.
 - Política para um eventual provedor hospedado, incluindo cotas, custo e tratamento de dados.
 - Métricas, limites de qualidade e conjunto de avaliação.
@@ -173,3 +173,25 @@ Use o modelo abaixo para novas decisões relevantes. Preencha apenas as seções
 
 Quando uma decisão for substituída, preserve o registro anterior, marque seu estado como **Substituída** e indique o ADR que a substitui. Atualize os documentos dependentes e não altere decisões de produto ou regras de negócio sem aprovação explícita.
 
+
+
+## ADR-015 — Multi-tenancy compartilhado
+
+- **Estado:** Confirmada pelo responsável pelo produto em 2026-12-17.
+- **Contexto:** o Revez atende várias empresas na mesma instalação. A arquitetura anterior não possuía entidade organizacional nem isolamento dos dados por empresa.
+- **Decisão:** adotar multi-tenancy compartilhado: uma aplicação e um PostgreSQL compartilhados, com isolamento lógico por tenantId.
+- **Identificação da empresa:** cada tenant terá id interno imutável e slug exclusivo para identificação administrativa. O slug não é mecanismo de autorização.
+- **Vínculo do usuário:** cada conta pertence a uma única empresa. Uma pessoa que atue em empresas diferentes terá contas distintas. O e-mail permanece globalmente único. O sub do Keycloak é a identidade externa usada para localizar a conta Revez e seu tenant.
+- **Entidades:** Tenant representa a empresa; User, Team, Request, Comment e RequestEvent terão tenantId obrigatório. Tenant não possui tenantId.
+- **IAM:** Keycloak continua responsável pela autenticação e pelos grupos/papéis. O grupo configurado em KEYCLOAK_OPERATORS_GROUP continua identificando Operadores. A API combina o papel autenticado com o tenant recuperado do vínculo entre sub e usuário no PostgreSQL. O papel não amplia acesso para outras empresas.
+- **Resolução do tenant:** exclusivamente no backend. O cliente não escolhe nem substitui tenantId. Toda requisição protegida valida token, resolve o usuário pelo sub, carrega o tenant e verifica se está ativo.
+- **Isolamento:** filtros obrigatórios por tenant nos repositórios e chaves estrangeiras compostas para impedir relações entre registros de empresas diferentes. PostgreSQL RLS fica fora da implementação inicial.
+- **Provisionamento:** administrativo, sem cadastro público de empresas no MVP. A operação deve ser idempotente e tratar falhas parciais entre PostgreSQL e Keycloak.
+- **Migração inicial:** criar um tenant inicial e associar a ele os registros existentes antes de tornar tenantId obrigatório. A migração deve preservar dados e relações.
+- **Ciclo de vida:** ACTIVE permite acesso; SUSPENDED bloqueia acesso no backend, inclusive com JWT ainda válido. Empresas podem ser reativadas administrativamente. Não haverá exclusão definitiva no fluxo administrativo do MVP.
+- **Regras de negócio:** preservar as regras existentes. Ambos os papéis visualizam todas as solicitações da própria empresa; Solicitantes criam e comentam nas próprias solicitações; Operadores comentam, atribuem e atualizam solicitações dentro da empresa. A divergência do filtro atual de listagem é uma correção de implementação, não mudança de regra.
+- **Processamento assíncrono:** todo Job BullMQ deve transportar o contexto de tenant e validar que os registros processados pertencem a ele.
+- **Alternativas consideradas:** banco/schema por empresa; RLS desde o início; papéis organizacionais armazenados no PostgreSQL. Foram descartadas nesta etapa para manter instalação compartilhada, preservar o IAM atual do Keycloak e reduzir complexidade operacional inicial.
+- **Consequências e riscos:** toda consulta, mutação, relação, job e teste precisa respeitar tenant. A implementação deve incluir testes negativos de acesso cruzado. A checagem do estado do tenant em toda requisição protegida adiciona leitura/caching que deverá ser projetada sem comprometer a revogação imediata.
+- **Validação necessária:** testes de isolamento por ID e listagem; constraints compostas; testes de tenant suspenso com token válido; testes de jobs; migração contra banco vazio e banco com dados existentes.
+- **Dependências ainda abertas:** política de unicidade de nome de equipe por tenant; desenho operacional da conta administrativa/provisionador; política de cache/invalidação do estado do tenant; configuração exata de mapper/claim do Keycloak; política de exclusão/retenção de solicitações e comentários.
