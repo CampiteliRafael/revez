@@ -38,9 +38,9 @@ Ainda é necessário definir quais mudanças geram eventos, o formato dos payloa
 
 | Lacuna | Por que importa | Estado |
 |---|---|---|
-| Empresa/tenant | Regras atuais falam em solicitações da empresa, mas o schema não representa a empresa | Pendente de decisão |
+| Tenant | Multi-tenancy compartilhado aprovado na ADR-015; entidade e isolamento ainda não implementados | Aprovado; implementação pendente |
 | AiSuggestion | Necessário para persistir análise, versão, estado de revisão e feedback de IA | Não implementado |
-| Relação de membros/equipes | Necessária para validar se usuário pertence à empresa/equipe e pode ser atribuído | Pendente de definição |
+| Relação usuário/equipe | O vínculo do usuário com a empresa será direto por tenantId; elegibilidade/membership de equipe ainda precisa de regra própria | Pendente |
 | Política de comentários | Modelo existe, mas regras de edição/exclusão/visibilidade e endpoints não estão definidos por completo | Pendente |
 | Eventos de alteração | O schema suporta eventos, mas só a criação foi localizada no fluxo atual | Parcial |
 | Retenção/exclusão | Não há política técnica completa registrada no schema | Pendente |
@@ -55,7 +55,7 @@ Ainda é necessário definir quais mudanças geram eventos, o formato dos payloa
 
 ## 6. Modelo organizacional aprovado (alvo; ainda não implementado)
 
-A decisão aprovada está registrada na [ADR-015](decisoes-tecnicas.md#adr-015--multi-tenancy-compartilhado). A estrutura-alvo inclui:
+A decisão aprovada está registrada na [ADR-015](decisoes-tecnicas.md#adr-015--multi-tenancy-compartilhado). A estrutura-alvo inclui. A separação de identidade aprovada é: User.id como identificador interno e User.keycloakSub como sub externo do Keycloak, único globalmente. Como o schema atual usa User.id como sub, a migração deverá criar keycloakSub, atribuir novos IDs internos e atualizar todas as FKs que referenciam User.id de forma transacional e verificável.
 
 | Entidade | Campos/regras organizacionais |
 |---|---|
@@ -83,4 +83,4 @@ Essas divergências precisam ser investigadas contra o histórico completo de mi
 
 ## 8. Próxima revisão
 
-Antes de adicionar tabelas para empresa, membros ou IA, resolver as regras correspondentes em requisitos e ADR. Evitar antecipar modelagem de multi-tenancy sem definição aprovada do limite organizacional.
+A entidade Tenant e o isolamento multi-tenant estão aprovados na ADR-015 e devem ser implementados conforme o modelo-alvo da seção 6. Relações adicionais de usuário/equipe e entidades de IA continuam dependentes das regras e contratos correspondentes.
