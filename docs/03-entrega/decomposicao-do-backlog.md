@@ -66,7 +66,7 @@ Não avançar por calendário. Avançar quando o portão anterior tiver evidênc
 - F-04.5 Confirmar que falhas interrompem o pipeline.
 
 ### F-05 — Banco e seed
-- F-05.1 Resolver D-01 antes de modelar empresa/tenant.
+- F-05.1 Implementar a ADR-015: Tenant, tenantId, backfill e constraints compostas.
 - F-05.2 Revisar schema e relações de domínio.
 - F-05.3 Criar migrations pequenas e reversíveis quando possível.
 - F-05.4 Definir estratégia de seed idempotente com dados fictícios.
@@ -97,14 +97,14 @@ A API é a fonte das regras de negócio. Os clientes não devem replicar autoriz
 **Estado atual:** existe primeira implementação. Fazer revisão de gaps; não duplicar o que já está feito.
 
 ### A-02 — Listar solicitações
-- A-02.1 Resolver D-01 e escopo de empresa.
+- A-02.1 Aplicar o tenant autenticado e a regra de leitura aprovada no ADR-013.
 - A-02.2 Definir filtros e ordenação.
 - A-02.3 Definir paginação e limites.
 - A-02.4 Validar query string.
 - A-02.5 Aplicar escopo autorizado no servidor e na consulta.
 - A-02.6 Testar Solicitante, Operador, isolamento organizacional, filtros e limites.
 
-**Estado atual:** paginação implementada; regra atual de Solicitante é própria solicitação, divergente da especificação de consulta da empresa.
+**Estado atual:** paginação implementada; regra atual de Solicitante é própria solicitação e não há isolamento por tenant, divergindo da regra aprovada.
 
 ### A-03 — Consultar detalhes
 - A-03.1 Definir DTO de detalhe.
