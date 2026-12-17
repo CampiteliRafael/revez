@@ -45,7 +45,7 @@ A aplicação deve oferecer acesso às capacidades disponíveis ao papel autenti
 
 ## 5. Regras que bloqueiam a especificação final
 
-- D-01: visibilidade por papel e organização.
+- Multi-tenancy: regra de visibilidade aprovada; implementação do isolamento permanece pendente. Ver ADR-015.
 - Matriz de campos editáveis por papel e estado.
 - Política de comentários e retenção.
 - Métricas e filtros do painel.
