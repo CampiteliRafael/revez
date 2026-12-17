@@ -3,7 +3,7 @@
 > Para a descrição campo a campo, consultar o [dicionário de dados](dicionario-de-dados.md). Este documento resume entidades e lacunas de domínio; o schema Prisma continua sendo a referência do estado implementado.
 
 
-**Fonte do estado implementado:** `apps/api/prisma/schema.prisma` na branch `main`, commit `669d1c038898939298dadaa6f58325c9ff3d818f`.  
+**Fonte do estado implementado:** `apps/api/prisma/schema.prisma` e migrations na branch `docs/structured-documentation`; o schema ainda representa o modelo pré-multi-tenant.  
 **Escopo:** inventário do schema atual e lacunas em relação ao produto; não substitui Prisma nem migrations.
 
 ## 1. Entidades encontradas
@@ -53,6 +53,34 @@ Ainda é necessário definir quais mudanças geram eventos, o formato dos payloa
 - Redis/BullMQ não é fonte de verdade para entidades do domínio.
 - Alterações de schema devem ter migration versionada e revisão de impacto.
 
-## 6. Próxima revisão
+## 6. Modelo organizacional aprovado (alvo; ainda não implementado)
+
+A decisão aprovada está registrada na [ADR-015](decisoes-tecnicas.md#adr-015--multi-tenancy-compartilhado). A estrutura-alvo inclui:
+
+| Entidade | Campos/regras organizacionais |
+|---|---|
+| Tenant | id imutável, slug globalmente exclusivo, status ACTIVE/SUSPENDED, timestamps |
+| User | tenantId obrigatório; identidade externa sub do Keycloak; e-mail globalmente único |
+| Team | tenantId obrigatório |
+| Request | tenantId obrigatório |
+| Comment | tenantId obrigatório |
+| RequestEvent | tenantId obrigatório |
+
+As relações devem usar chaves estrangeiras compostas para garantir que criador, responsável, equipe, comentário, evento e solicitação pertençam ao mesmo tenant. Para isso, as tabelas referenciadas precisarão de chaves/índices únicos compatíveis, como (id, tenantId).
+
+A migração deve criar um tenant inicial e preencher tenantId dos registros existentes antes de aplicar NOT NULL e constraints compostas. Não assumir que banco de desenvolvimento não contém dados; verificar estado real e backup antes de executar.
+
+**Pontos de modelagem ainda não aprovados:** unicidade de nome de equipe por tenant; desenho final de User.id versus User.keycloakSub; índices compostos adicionais; estratégia de exclusão/retenção de registros. Não implementar esses detalhes por inferência.
+
+## 7. Divergências entre Prisma e migration identificadas na revisão
+
+No snapshot inspecionado:
+- Request.assigneeId e Request.teamId são opcionais no Prisma, mas NOT NULL na migration inicial.
+- Request.dueDate é DATE no Prisma, mas TIMESTAMPTZ(3) na migration inicial.
+- Team.name possui unicidade global no Prisma/migration atual; o escopo dessa unicidade após multi-tenancy ainda precisa ser decidido.
+
+Essas divergências precisam ser investigadas contra o histórico completo de migrations e o banco efetivamente utilizado antes de preparar a migration multi-tenant. Não corrigir silenciosamente junto com a nova arquitetura.
+
+## 8. Próxima revisão
 
 Antes de adicionar tabelas para empresa, membros ou IA, resolver as regras correspondentes em requisitos e ADR. Evitar antecipar modelagem de multi-tenancy sem definição aprovada do limite organizacional.
