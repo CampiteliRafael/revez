@@ -19,6 +19,12 @@
 - Observabilidade técnica deve correlacionar logs, métricas e traces dos serviços sem registrar credenciais ou conteúdo sensível; sua stack ainda é uma proposta.
 - Não introduzir microserviços ou plataforma de streaming no MVP.
 
+## Isolamento organizacional
+
+O Revez utiliza multi-tenancy compartilhado conforme a [ADR-015](decisoes-tecnicas.md#adr-015--multi-tenancy-compartilhado). O Keycloak autentica e fornece o grupo/papel; a API usa o sub validado para localizar o User, recuperar tenantId e verificar o estado ACTIVE/SUSPENDED. O cliente não escolhe o tenant.
+
+A API aplica tenantId em todas as consultas e mutações. O PostgreSQL reforça as relações com FKs compostas. O Worker deverá receber tenantId em cada Job e validar a associação dos registros antes de processar. RLS não faz parte da primeira implementação. Esse desenho está aprovado, mas ainda não existe no código.
+
 ## Contexto e componentes
 
 ```mermaid
