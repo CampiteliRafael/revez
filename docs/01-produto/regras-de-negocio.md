@@ -31,15 +31,15 @@ O nome do grupo Keycloak é configurável por `KEYCLOAK_OPERATORS_GROUP`. O valo
 | BR-11 | Falha de IA não pode impedir criação, consulta ou atualização essencial de solicitações | Aprovado como requisito de resiliência |
 | BR-12 | Eventos de alterações relevantes devem registrar ator e instante | Aprovado como requisito; catálogo e cobertura pendentes |
 
-## 3. Matriz de permissões — versão para aprovação final
+## 3. Matriz de permissões — regras aprovadas e pendências específicas
 
 A especificação atual contém uma divergência entre escopo organizacional e implementação. Esta matriz separa o que foi registrado nos requisitos do que ainda não pode ser codificado com segurança.
 
 | Ação | Solicitante | Operador | Observação |
 |---|---|---|---|
 | Criar solicitação | Permitido | Permitido, se necessário ao fluxo | Criador sempre derivado do token |
-| Listar solicitações | **Pendente D-01** | **Pendente D-01** | Requisito atual fala em todas da empresa; código limita Solicitante às próprias e não limita Operador por empresa |
-| Ver detalhe | Conforme escopo de leitura a aprovar | Conforme escopo de leitura a aprovar | Não existe endpoint de detalhe localizado |
+| Listar solicitações | Todas da própria empresa | Todas da própria empresa | Regra aprovada no ADR-013; código atual ainda diverge e precisa ser corrigido |
+| Ver detalhe | Dentro da própria empresa | Dentro da própria empresa | Endpoint ainda não localizado; aplicar a mesma regra de leitura por empresa |
 | Comentar | Próprias | Solicitações dentro do escopo permitido | Regras registradas; endpoint não localizado |
 | Alterar estado | Pendente de matriz final | Permitido conforme transições | Não existe endpoint de atualização localizado |
 | Alterar categoria/prioridade | Pendente | Pendente de campos editáveis | Não presumir que Operador pode alterar todos os campos |
@@ -47,7 +47,7 @@ A especificação atual contém uma divergência entre escopo organizacional e i
 | Aceitar/editar/rejeitar sugestão IA | Não aplicável à triagem operacional | Permitido para sugestão de triagem | IA não aplica a decisão |
 | Consultar métricas | Conforme definição de produto | Conforme definição de produto | Escopo e filtros pendentes |
 
-**D-01 — escopo de leitura e empresa:** requisitos descrevem leitura por empresa, mas o schema atual não possui empresa/tenant. O código atual limita Solicitante por `createdById` e não aplica escopo de empresa ao Operador. Antes de alterar a regra, decidir: (a) se o produto opera em uma única organização ou várias; (b) como a organização é identificada; (c) associação de usuários/equipes; (d) se Solicitante vê todas ou somente as próprias solicitações. Até lá, não ampliar acesso.
+**D-01 — decisão aprovada:** o Revez usa multi-tenancy compartilhado. Solicitantes e Operadores visualizam todas as solicitações da própria empresa. Solicitantes criam solicitações e comentam nas próprias; Operadores comentam, atribuem e atualizam solicitações da empresa. A API deve restringir todos os recursos ao tenant autenticado. A implementação atual ainda filtra Solicitantes por criador e não aplica filtro de tenant; corrigir essa divergência não altera a regra de negócio. Ver [ADR-015](../02-arquitetura/decisoes-tecnicas.md#adr-015--multi-tenancy-compartilhado).
 
 ## 4. Criação da solicitação
 
@@ -87,15 +87,12 @@ A API deve rejeitar valores fora dos enums e datas fora do formato contratado. A
 - Não enviar anexos, informações financeiras ou de saúde ao modelo. Remover contatos e credenciais reconhecíveis antes da análise.
 - A política para conteúdo proibido, retenção do provedor e modelo local escolhido ainda precisa de decisão.
 
-## 7. Questões que exigem decisão do responsável pelo produto
+## 7. Questões de produto ainda pendentes
 
-1. O Revez atende uma única organização por instalação ou várias empresas?
-2. Se houver empresas, como usuários e equipes pertencem a elas?
-3. Solicitantes consultam todas as solicitações da organização ou somente as próprias?
-4. Solicitantes podem editar título, descrição, categoria, prioridade ou prazo depois da criação?
-5. Quais campos Operadores podem alterar e em quais estados?
-6. Comentários podem ser editados/excluídos? Por quem e até quando?
-7. Solicitações concluídas podem ser reabertas em uma versão futura?
-8. Qual política de retenção vale para solicitações, comentários, eventos e sugestões de IA?
+1. Solicitantes podem editar título, descrição, categoria, prioridade ou prazo depois da criação?
+2. Quais campos Operadores podem alterar e em quais estados?
+3. Comentários podem ser editados/excluídos? Por quem e até quando?
+4. Solicitações concluídas podem ser reabertas em uma versão futura?
+5. Qual política de retenção vale para solicitações, comentários, eventos e sugestões de IA?
 
 Não resolver essas questões por conveniência técnica. Atualizar esta matriz após aprovação e registrar mudanças relevantes em decisões técnicas.
