@@ -67,7 +67,7 @@ Os principais riscos são:
 
 **Correção necessária:** verificar estado do tenant em toda requisição protegida, incluindo estratégias de cache com invalidação que preservem o bloqueio imediato.
 
-### HIGH-07 — Migração da identidade local do usuário
+### HIGH-11 — Migração da identidade local do usuário
 
 **Evidência:** atualmente User.id é preenchido diretamente com o sub do Keycloak. A arquitetura aprovada separa User.id (identificador interno) de User.keycloakSub (identidade externa única).
 
