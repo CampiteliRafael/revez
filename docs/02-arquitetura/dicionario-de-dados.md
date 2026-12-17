@@ -79,7 +79,27 @@ Existe índice por requestId+createdAt. A criação da solicitação já gera `R
 
 Não alterar enum sem revisar contratos, dados existentes, filtros, UI e testes.
 
-## 3. Entidades ainda não implementadas
+## 3. Modelo multi-tenant aprovado (alvo; não confundir com schema atual)
+
+A [ADR-015](decisoes-tecnicas.md#adr-015--multi-tenancy-compartilhado) aprova o seguinte conjunto de campos organizacionais:
+
+| Entidade | Campo | Regra |
+|---|---|---|
+| Tenant | id | Identificador interno imutável |
+| Tenant | slug | Identificador administrativo exclusivo |
+| Tenant | status | ACTIVE ou SUSPENDED |
+| User | tenantId | Obrigatório; cada conta pertence a uma empresa |
+| User | keycloakSub | Identidade externa do Keycloak; unicidade global |
+| Team | tenantId | Obrigatório |
+| Request | tenantId | Obrigatório |
+| Comment | tenantId | Obrigatório |
+| RequestEvent | tenantId | Obrigatório |
+
+O e-mail continua globalmente único. O tenantId não será aceito como autoridade a partir do cliente; será resolvido no backend pelo sub autenticado. A estrutura acima é alvo aprovado, não representa colunas já existentes no Prisma.
+
+As FKs compostas devem assegurar que as relações entre Request, User, Team, Comment e RequestEvent permaneçam dentro do mesmo tenant. Ver [modelo de dados](modelo-de-dados.md) e [segurança](seguranca-e-autorizacao.md).
+
+## 4. Entidades ainda não implementadas
 
 | Entidade candidata | Motivo | Dependência |
 |---|---|---|
@@ -91,7 +111,7 @@ Não alterar enum sem revisar contratos, dados existentes, filtros, UI e testes.
 
 A existência de uma entidade candidata neste documento não autoriza criar migration. Aprovar o domínio e a decisão técnica primeiro.
 
-## 4. Integridade e evolução
+## 5. Integridade e evolução
 
 - IDs de usuário devem derivar da identidade validada.
 - Relações de solicitação, equipe, responsável e organização precisam ser validadas no servidor.
@@ -99,3 +119,8 @@ A existência de uma entidade candidata neste documento não autoriza criar migr
 - Migrations devem ser pequenas, revisadas e testadas contra banco vazio e dados existentes.
 - Índices devem responder a consultas reais observadas, evitando antecipar otimizações sem evidência.
 - Campos JSON devem ter schema de aplicação documentado e validação, mesmo que o banco aceite JSON genérico.
+
+
+## 6. Divergências conhecidas entre schema e migration
+
+A revisão identificou divergência entre opcionalidade de Request.assigneeId/Request.teamId e o tipo de Request.dueDate no Prisma versus migration inicial. A unicidade global de Team.name também precisa ser reavaliada após tenant. Conferir migrations subsequentes e banco real antes de qualquer alteração.
