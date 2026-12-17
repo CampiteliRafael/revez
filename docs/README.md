@@ -21,6 +21,7 @@ A IA é assistiva: não decide nem altera campos operacionais sem confirmação 
 6. [Fluxos de usuário](01-produto/fluxos-de-usuario.md) — jornadas.
 7. [Máquina de estados](01-produto/maquina-de-estados.md) — ciclo de vida da solicitação.
 8. [Especificação de telas](01-produto/especificacao-de-telas.md) e [Design Figma](01-produto/design-no-figma.md) — comportamento e referência visual.
+9. [Design System](06-design-system/design-system.md) — tokens, componentes, estados e acessibilidade.
 
 ### Arquitetura e contratos
 - [Arquitetura e diagramas](02-arquitetura/arquitetura-e-diagramas.md) — visão C4 simplificada, componentes e comunicação.
@@ -46,6 +47,7 @@ A IA é assistiva: não decide nem altera campos operacionais sem confirmação 
 - [Runbook local](05-operacao/runbook-local.md) — procedimentos de desenvolvimento e diagnóstico.
 - [Ambientes e deploy](05-operacao/ambientes-e-deploy.md) — requisitos de staging/produção ainda não definidos.
 - [Guia de documentação](05-governanca/guia-de-documentacao.md) — governança e manutenção.
+- [Revisão técnica e documental](05-governanca/revisao-tecnica-e-documental.md) — achados, riscos e plano de correção.
 
 ## 3. Ordem obrigatória antes de implementar
 
@@ -76,13 +78,13 @@ Para qualquer história:
 
 ## 5. Divergências que bloqueiam implementação
 
-- **D-01 — escopo organizacional e visibilidade:** requisitos mencionam solicitações da empresa; o schema não representa empresa/tenant; código atual limita Solicitante por criador e não aplica filtro organizacional ao Operador. Resolver em [regras de negócio](01-produto/regras-de-negocio.md) e [segurança](02-arquitetura/seguranca-e-autorizacao.md).
+- **D-01 — multi-tenancy:** decisões foram aprovadas e registradas na ADR-015; a implementação ainda não existe no schema/API. A migração e o isolamento são bloqueadores técnicos antes de habilitar múltiplas empresas.
 - **D-02 — ciclo de solicitação:** criação e listagem existem; detalhe, comentários, transições, atualização e atribuição ainda precisam ser implementados e validados.
 - **D-03 — configuração de identidade:** API valida JWT e grupo; configuração real de realm, audience, claims e integração Mobile ainda precisa de validação.
 - **D-04 — execução local:** Compose atual inicia dependências, mas não Web/API/Worker; Worker ainda é placeholder.
 - **D-05 — IA:** Ollama está no Compose, mas modelo, adaptador, persistência de sugestão, processamento e revisão humana ainda não existem no código inspecionado.
 
-Não contornar essas divergências no código. Registrar decisão e atualizar documentos antes de alterar comportamento.
+Não contornar essas divergências no código. Consultar a [revisão técnica e documental](05-governanca/revisao-tecnica-e-documental.md) e registrar evidências de correção.
 
 ## 6. Fonte de verdade
 
