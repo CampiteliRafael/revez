@@ -101,6 +101,7 @@ Não usar vários gerenciadores globais em paralelo. Estado local fica nos compo
 ### Incluir
 
 - web, mobile, API e worker iniciados do zero;
+- multi-tenancy compartilhado para várias empresas na mesma instalação, com isolamento lógico por tenantId, conforme ADR-015;
 - Web, API, Ollama, PostgreSQL, Redis e Keycloak executáveis em containers Compose; Worker entra no Compose quando implementado;
 - fila para pelo menos um processamento assíncrono de IA;
 - revisão opcional de rascunho por IA antes do envio, com perguntas de esclarecimento e sugestões não vinculantes;
@@ -113,18 +114,19 @@ Não usar vários gerenciadores globais em paralelo. Estado local fica nos compo
 
 ### Deixar para etapas posteriores
 
+- deploy de alta disponibilidade, Kubernetes e microserviços;
 - busca semântica com embeddings/pgvector até haver dados e critério de avaliação;
 - RAG e uso de solicitações históricas como contexto até haver controles e avaliação;
 - automações e relatórios avançados;
 - funcionamento offline completo, push e anexos;
-- múltiplos tenants, deploy de alta disponibilidade, Kubernetes e microserviços;
+- deploy de alta disponibilidade, Kubernetes e microserviços;
 - treino/fine-tuning de modelos e infraestrutura própria de serving;
 - plataforma de dados separada ou uso de Kafka/Spark.
 - alertas operacionais e monitoramento do frontend em produção, até haver ambiente implantado e limites de serviço definidos.
 
 ## 6. Modelo de dados inicial
 
-Entidades candidatas: `User`, `Team`, `Request`, `Comment`, `RequestEvent`, `AiSuggestion` e, se a busca semântica for aprovada, `RequestEmbedding`. Campos e transições iniciais já foram definidos; relacionamentos, retenção e permissões detalhadas precisam de definição antes das migrations.
+Modelo aprovado: `Tenant`, `User`, `Team`, `Request`, `Comment` e `RequestEvent`; `User`, `Team`, `Request`, `Comment` e `RequestEvent` terão `tenantId`. `User.id` será identificador interno e `User.keycloakSub` armazenará o `sub` único do Keycloak. `Tenant` terá `id`, `slug` exclusivo e estado `ACTIVE`/`SUSPENDED`. `AiSuggestion` permanece planejada; `RequestEmbedding` depende da aprovação de busca semântica. Ver ADR-015 e modelo de dados.
 
 ## 7. Critérios de aceite do sistema
 
@@ -139,7 +141,7 @@ Entidades candidatas: `User`, `Team`, `Request`, `Comment`, `RequestEvent`, `AiS
 
 ## 8. Decisões de produto pendentes
 
-1. A operação será interna, de atendimento ao cliente ou ambas, e qual será o limite técnico da empresa?
+1. A operação será interna, de atendimento ao cliente ou ambas?
 2. Qual protocolo/claims de SSO, provedor corporativo e grupo de Operadores serão configurados no Keycloak?
 3. Solicitantes poderão editar solicitações? Como exclusão, arquivamento e retenção funcionarão?
 4. Qual modelo Ollama atende qualidade e hardware disponíveis, e quais dados podem ser enviados à inferência?
