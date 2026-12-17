@@ -21,7 +21,7 @@
 | `GET /me` | Bearer | Retorna informação do usuário autenticado | Implementado; conferir DTO atual antes de alterar |
 | `GET /operator-check` | Bearer | Verifica acesso pelo grupo configurado de Operadores | Implementado |
 | `POST /requests` | Bearer | Cria solicitação; criador vem do token; retorna `id` e `status: NEW` com HTTP 201 | Implementado |
-| `GET /requests` | Bearer | Lista solicitações paginadas; atualmente Solicitante é filtrado por criador e Operador não tem filtro de empresa | Implementado com divergência D-01 |
+| `GET /requests` | Bearer | Lista solicitações paginadas; atualmente Solicitante é filtrado por criador e Operador não tem filtro de empresa | Implementado parcialmente; regra aprovada exige todas as solicitações do tenant e o código ainda diverge |
 
 ### POST /requests — contrato encontrado
 
@@ -57,7 +57,7 @@ Query:
 
 Resposta contém `items` e `pagination`. Os itens atuais incluem identificador, título, descrição, categoria, prioridade, estado, prazo, datas, criador e responsável (este último pode ser nulo). Não há filtros adicionais encontrados no schema atual.
 
-A autorização atual não satisfaz a regra organizacional descrita nos requisitos; consultar D-01 antes de modificar o comportamento.
+A autorização atual não satisfaz a regra aprovada no ADR-013/ADR-015: ambos os papéis devem consultar todas as solicitações do tenant. Corrigir a implementação sem alterar a regra de negócio.
 
 ## 3. Endpoints necessários para o MVP
 
