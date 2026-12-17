@@ -55,12 +55,12 @@ Ainda é necessário definir quais mudanças geram eventos, o formato dos payloa
 
 ## 6. Modelo organizacional aprovado (alvo; ainda não implementado)
 
-A decisão aprovada está registrada na [ADR-015](decisoes-tecnicas.md#adr-015--multi-tenancy-compartilhado). A estrutura-alvo inclui. A separação de identidade aprovada é: User.id como identificador interno e User.keycloakSub como sub externo do Keycloak, único globalmente. Como o schema atual usa User.id como sub, a migração deverá criar keycloakSub, atribuir novos IDs internos e atualizar todas as FKs que referenciam User.id de forma transacional e verificável.
+A decisão aprovada está registrada na [ADR-015](decisoes-tecnicas.md#adr-015--multi-tenancy-compartilhado). A separação de identidade aprovada é: User.id como identificador interno e User.keycloakSub como sub externo do Keycloak, único globalmente. Como o schema atual usa User.id como sub, a migração deverá criar keycloakSub, atribuir novos IDs internos e atualizar todas as FKs que referenciam User.id de forma transacional e verificável.
 
 | Entidade | Campos/regras organizacionais |
 |---|---|
 | Tenant | id imutável, slug globalmente exclusivo, status ACTIVE/SUSPENDED, timestamps |
-| User | tenantId obrigatório; identidade externa sub do Keycloak; e-mail globalmente único |
+| User | id interno; keycloakSub externo e único; tenantId obrigatório; e-mail globalmente único |
 | Team | tenantId obrigatório |
 | Request | tenantId obrigatório |
 | Comment | tenantId obrigatório |
@@ -70,7 +70,7 @@ As relações devem usar chaves estrangeiras compostas para garantir que criador
 
 A migração deve criar um tenant inicial e preencher tenantId dos registros existentes antes de aplicar NOT NULL e constraints compostas. Não assumir que banco de desenvolvimento não contém dados; verificar estado real e backup antes de executar.
 
-**Pontos de modelagem ainda não aprovados:** unicidade de nome de equipe por tenant; desenho final de User.id versus User.keycloakSub; índices compostos adicionais; estratégia de exclusão/retenção de registros. Não implementar esses detalhes por inferência.
+**Pontos de modelagem ainda não aprovados:** unicidade de nome de equipe por tenant; índices compostos adicionais; estratégia de exclusão/retenção de registros. Não implementar esses detalhes por inferência.
 
 ## 7. Divergências entre Prisma e migration identificadas na revisão
 
